@@ -49,14 +49,12 @@ function setup(root: HTMLElement): void {
     steps = visibleSteps(root);
     if (!media.matches) {
       delete root.dataset.pinned;
-      revealIn(root);
       return;
     }
     root.dataset.pinned = 'true';
     // Never clip content: if any screen is taller than the viewport, fall back to normal flow.
     if (steps.some(step => step.scrollHeight > step.clientHeight + 1)) {
       delete root.dataset.pinned;
-      revealIn(root);
       return;
     }
     const previous = root.previousElementSibling;
