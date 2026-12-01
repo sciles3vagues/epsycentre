@@ -24,8 +24,14 @@ async function fetchFromLiveSite(collection: PublishedCollection, siteUrl: strin
   return data as unknown[];
 }
 
+/** `.env` values only reach `import.meta.env` (Astro doesn't copy them to `process.env`); CI/shell values are in `process.env`. */
+const liveSiteUrlOf = (): string | undefined => {
+  const fromDotenv: unknown = import.meta.env.PUBLISHED_SITE_URL;
+  return typeof fromDotenv === 'string' && fromDotenv !== '' ? fromDotenv : process.env.PUBLISHED_SITE_URL;
+};
+
 async function loadPublished(collection: PublishedCollection): Promise<unknown[]> {
-  const liveSiteUrl = process.env.PUBLISHED_SITE_URL;
+  const liveSiteUrl = liveSiteUrlOf();
   if (process.env.NETLIFY !== 'true' && liveSiteUrl !== undefined && liveSiteUrl !== '') {
     return fetchFromLiveSite(collection, liveSiteUrl);
   }

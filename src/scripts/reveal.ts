@@ -10,13 +10,19 @@ export function initReveal(): void {
     return;
   }
 
+  // A `wipe` element is clipped to zero width until revealed, so it never intersects: observe its parent instead.
+  const revealedBy = new Map<Element, Element[]>();
+
   const observer = new IntersectionObserver(
     entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) {
+        // Pinned scroll-steps sections reveal their own content (src/scripts/scroll-steps.ts).
+        if (!entry.isIntersecting || entry.target.closest('[data-scroll-steps][data-pinned="true"]') !== null) {
           continue;
         }
-        entry.target.setAttribute('data-revealed', 'true');
+        for (const element of revealedBy.get(entry.target) ?? []) {
+          element.setAttribute('data-revealed', 'true');
+        }
         observer.unobserve(entry.target);
       }
     },
@@ -25,9 +31,8 @@ export function initReveal(): void {
 
   document.documentElement.dataset.revealReady = 'true';
   for (const element of elements) {
-    // Scroll-steps sections reveal their own content (src/scripts/scroll-steps.ts).
-    if (element.closest('[data-scroll-steps]') === null) {
-      observer.observe(element);
-    }
+    const target = element.dataset.reveal === 'wipe' ? (element.parentElement ?? element) : element;
+    revealedBy.set(target, [...(revealedBy.get(target) ?? []), element]);
+    observer.observe(target);
   }
 }
