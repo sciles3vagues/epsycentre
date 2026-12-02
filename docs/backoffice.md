@@ -43,7 +43,7 @@ else is prerendered.
 
 - **Netlify builds** read the published entries straight from Blobs. Fetching the site's own URL fails when Netlify
   site protection is on (401).
-- **Local dev** fetches from `PUBLISHED_SITE_URL` when it is set; otherwise it reads Blobs, which `astro dev`
+- **Local dev** fetches content and team photos (`/media/<key>`) from `PUBLISHED_SITE_URL` when it is set; otherwise it reads Blobs, which `astro dev`
   emulates in `.netlify/blobs-serve/` (gitignored).
 
 ## Environment variables
