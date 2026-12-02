@@ -1,4 +1,5 @@
 import { photoKeySchema } from '@/lib/content-schemas';
+import { liveSiteUrl } from '@/lib/live-site';
 import { readPhoto } from '@/lib/photo-store';
 
 import type { APIRoute } from 'astro';
