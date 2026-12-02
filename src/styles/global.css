@@ -50,6 +50,13 @@
   --text-nom-mobile: 1.125rem;
   --text-nom-mobile--line-height: 1.25rem;
   --text-nom-mobile--font-weight: 600;
+  /* Team cards on mobile (client request): name 16px, job title 14px. */
+  --text-nom-carte-mobile: 1rem;
+  --text-nom-carte-mobile--line-height: 1.25rem;
+  --text-nom-carte-mobile--font-weight: 600;
+  --text-metier-mobile: 0.875rem;
+  --text-metier-mobile--line-height: 1.125rem;
+  --text-metier-mobile--font-weight: 400;
   --text-corps: 1.25rem;
   --text-corps--line-height: 1.625rem;
   --text-corps--font-weight: 400;
