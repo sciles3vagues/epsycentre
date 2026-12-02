@@ -23,7 +23,13 @@ const TITLE = 'font-heading text-titre-mobile uppercase md:typo-titre';
   )}
 >
   {hasTitle && (
-    <div class="flex flex-col items-center gap-3 text-center md:gap-6">
+    <div
+      class={cn(
+        'flex flex-col items-center gap-3 text-center md:gap-6',
+        // Client request: once screens stack (not pinned) on desktop, only the first one shows the title.
+        !isFirst && 'md:group-not-data-[pinned=true]/tcce:hidden'
+      )}
+    >
       {isFirst ? (
         <h2 id="tcce-titre" class={TITLE}>
           Les TCCE

@@ -22,6 +22,8 @@ const twMerge = extendTailwindMerge({
             'bouton-mobile',
             'nom',
             'nom-mobile',
+            'nom-carte-mobile',
+            'metier-mobile',
             'corps',
             'corps-mobile',
             'petit',

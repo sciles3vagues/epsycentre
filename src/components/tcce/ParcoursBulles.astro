@@ -69,16 +69,58 @@ const BUBBLES: Bubble[] = [
   },
 ];
 
+// Desktop is widened for large screens: bubble centres are spread horizontally from the middle and each bubble
+// grows, so neighbours still touch as in the design (vertical centres unchanged). The view is cropped to the
+// bubbles' visible area (bitmaps carry ~22px of soft padding at design size).
+const DESKTOP_SPREAD = 1.2;
+const DESKTOP_BUBBLE_SCALE = 1.15;
+const DESKTOP_CENTER_X = 459;
+const BITMAP_PADDING = 22;
+const CROP_MARGIN = 8;
+
+const desktopBox = ({ x, y, w, h }: Box): Box => {
+  const cx = DESKTOP_CENTER_X + (x + w / 2 - DESKTOP_CENTER_X) * DESKTOP_SPREAD;
+  const cy = y + h / 2;
+  const width = w * DESKTOP_BUBBLE_SCALE;
+  const height = h * DESKTOP_BUBBLE_SCALE;
+  return { x: cx - width / 2, y: cy - height / 2, w: width, h: height };
+};
+
+const visible = BUBBLES.map(({ desktop }) => {
+  const box = desktopBox(desktop);
+  const padding = BITMAP_PADDING * DESKTOP_BUBBLE_SCALE;
+  return {
+    left: box.x + padding,
+    top: box.y + padding,
+    right: box.x + box.w - padding,
+    bottom: box.y + box.h - padding,
+  };
+});
+const crop = {
+  left: Math.min(...visible.map(({ left }) => left)) - CROP_MARGIN,
+  top: Math.min(...visible.map(({ top }) => top)) - CROP_MARGIN,
+  right: Math.max(...visible.map(({ right }) => right)) + CROP_MARGIN,
+  bottom: Math.max(...visible.map(({ bottom }) => bottom)) + CROP_MARGIN,
+};
+const desktopRatio = (crop.right - crop.left) / (crop.bottom - crop.top);
+
 // The designer's new exports have no arrow: kept from the previous version, on a y that crosses the bubbles
 // between their labels. Pending designer confirmation of its position.
 const LAYOUTS = [
   {
     key: 'desktop',
-    viewBox: '0 0 919.03 667.72',
-    class: 'hidden md:block md:max-h-[calc(100dvh-20rem)]',
-    arrow: { x1: 0, x2: 919.03, y: 400 },
+    viewBox: `${crop.left} ${crop.top} ${crop.right - crop.left} ${crop.bottom - crop.top}`,
+    class: 'hidden md:block',
+    arrow: { x1: crop.left, x2: crop.right, y: 400 },
+    boxOf: desktopBox,
   },
-  { key: 'mobile', viewBox: '0 0 558.39 645.02', class: 'md:hidden', arrow: { x1: 23, x2: 537, y: 385 } },
+  {
+    key: 'mobile',
+    viewBox: '0 0 558.39 645.02',
+    class: 'md:hidden',
+    arrow: { x1: 23, x2: 537, y: 385 },
+    boxOf: (box: Box): Box => box,
+  },
 ] as const;
 
 const FONT_SIZE = 18;
@@ -96,7 +138,12 @@ const bitmapSrc = (layout: string, slug: string): string => {
 };
 ---
 
-<div class="mx-auto w-full max-w-229.75">
+<!-- Desktop: as wide as the viewport and the height left under the title allow (--ratio = desktop viewBox ratio),
+     so on large screens it outgrows the screen's content column. Pulled 50px closer to the title to grow a bit more. -->
+<div
+  style={`--ratio: ${desktopRatio}`}
+  class="mx-auto w-full max-w-229.75 md:-mt-12.5 md:w-[min(100vw-7.5rem,90rem,(100dvh-16.875rem)*var(--ratio))] md:max-w-none md:shrink-0"
+>
   <ol class="sr-only">
     {BUBBLES.map(bubble => (
       <li>{bubble.desktop.lines.join(' ')}</li>
@@ -113,7 +160,9 @@ const bitmapSrc = (layout: string, slug: string): string => {
       {[...BUBBLES.entries()]
         .sort(([, a], [, b]) => a[layout.key].layer - b[layout.key].layer)
         .map(([index, bubble]) => {
-          const { x, y, w, h, lines } = bubble[layout.key];
+          const placement = bubble[layout.key];
+          const { lines } = placement;
+          const { x, y, w, h } = layout.boxOf(placement);
           const cx = x + w / 2;
           const cy = y + h / 2;
           const firstLineY = cy - ((lines.length - 1) * LINE_HEIGHT) / 2;

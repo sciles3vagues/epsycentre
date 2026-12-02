@@ -1,5 +1,6 @@
 import { PUBLISHED_SLUGS } from '@/lib/content-schemas';
 import { readPublished } from '@/lib/content-store';
+import { liveSiteUrl } from '@/lib/live-site';
 
 import type { PublishedCollection } from '@/lib/content-schemas';
 import type { Loader } from 'astro/loaders';
@@ -24,24 +25,14 @@ async function fetchFromLiveSite(collection: PublishedCollection, siteUrl: strin
   return data as unknown[];
 }
 
-/** `.env` values only reach `import.meta.env` (Astro doesn't copy them to `process.env`); CI/shell values are in `process.env`. */
-const liveSiteUrlOf = (): string | undefined => {
-  const fromDotenv: unknown = import.meta.env.PUBLISHED_SITE_URL;
-  return typeof fromDotenv === 'string' && fromDotenv !== '' ? fromDotenv : process.env.PUBLISHED_SITE_URL;
-};
-
 async function loadPublished(collection: PublishedCollection): Promise<unknown[]> {
-  const liveSiteUrl = liveSiteUrlOf();
-  if (process.env.NETLIFY !== 'true' && liveSiteUrl !== undefined && liveSiteUrl !== '') {
-    return fetchFromLiveSite(collection, liveSiteUrl);
-  }
-  return readPublished(collection);
+  const siteUrl = liveSiteUrl();
+  return siteUrl === undefined ? readPublished(collection) : fetchFromLiveSite(collection, siteUrl);
 }
 
 /**
- * Content published from the back office. Netlify builds read Blobs directly (the public URL may be access-protected);
- * locally it is fetched from `PUBLISHED_SITE_URL` when set, otherwise read from Blobs (emulated by `astro dev`). If it
- * can't be read, the collection is empty and the section shows an "unavailable" message.
+ * Content published from the back office, read from the live site locally (see `liveSiteUrl`), otherwise from Blobs
+ * (emulated by `astro dev`). If it can't be read, the collection is empty and the section shows an "unavailable" message.
  */
 export function publishedLoader(collection: PublishedCollection): Loader {
   return {
