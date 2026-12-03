@@ -15,7 +15,7 @@ const groupes = (await getCollection('groupes')).sort((a, b) => a.data.order - b
   ctaVariant="solid"
 >
   {groupes.length === 0 ? (
-    <p class="text-center text-corps-mobile md:text-corps">La liste des groupes n’est pas disponible pour le moment.</p>
+    <p class="text-center text-18 md:text-20">La liste des groupes n’est pas disponible pour le moment.</p>
   ) : (
     <ul class="flex flex-col items-center gap-5 md:flex-row md:flex-wrap md:items-start md:justify-center md:gap-20">
       {groupes.map(({ data }) => (

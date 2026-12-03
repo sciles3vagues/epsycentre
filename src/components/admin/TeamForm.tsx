@@ -104,7 +104,7 @@ export function TeamForm({ member, isNew, isBusy, onSave, onCancel, onUploadPhot
 
   return (
     <form ref={formRef} noValidate className={PANEL} onSubmit={handleSubmit}>
-      <h3 ref={headingRef} tabIndex={-1} className="font-heading text-nom-mobile md:text-nom">
+      <h3 ref={headingRef} tabIndex={-1} className="font-heading text-18 font-semibold md:text-24/6.5">
         {isNew ? 'Nouveau membre' : `Modifier « ${member.name} »`}
       </h3>
 
@@ -181,7 +181,7 @@ export function TeamForm({ member, isNew, isBusy, onSave, onCancel, onUploadPhot
           <UploadIcon />
           {draft.photo === undefined ? 'Ajouter une photo' : 'Remplacer la photo'}
         </label>
-        <p id={`${photoId}-aide`} className="text-petit text-tertiary">
+        <p id={`${photoId}-aide`} className="text-16 text-tertiary">
           {isUploading ? 'Envoi de la photo…' : 'JPEG, PNG ou WebP, 5 Mo maximum. Recadrée en portrait sur le site.'}
         </p>
         {draft.photo !== undefined && (

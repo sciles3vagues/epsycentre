@@ -210,7 +210,7 @@ export default function AdminApp({ initial }: Props) {
 
     return (
       <section aria-labelledby={headingId} className="flex flex-col gap-4">
-        <h2 id={headingId} className="font-heading text-titre-mobile text-tertiary md:typo-titre">
+        <h2 id={headingId} className="font-heading text-34 font-bold text-tertiary md:text-48">
           {title}
         </h2>
         {isEditingHere && collection === 'team' && (

@@ -11,9 +11,7 @@ const modalIdOf = (id: string): string => `membre-${id}`;
 
 <Section id="equipe" title="Les membres de l’équipe" tone="tertiary" backgroundColor="fond" class="relative z-10">
   {members.length === 0 ? (
-    <p class="text-center text-corps-mobile md:text-corps">
-      La présentation de l’équipe n’est pas disponible pour le moment.
-    </p>
+    <p class="text-center text-18 md:text-20">La présentation de l’équipe n’est pas disponible pour le moment.</p>
   ) : (
     <ul class="grid grid-cols-2 gap-x-3 gap-y-9 md:flex md:flex-wrap md:justify-center">
       {members.map(member => (

@@ -29,7 +29,7 @@ export function EntryList({ items, idPrefix, isBusy, emptyText, onEdit, onMove, 
         <li key={id} className="flex flex-col gap-3 rounded-box bg-white p-4 shadow-sm md:flex-row md:items-center">
           <div className="flex-1">
             <p className="font-semibold">{label}</p>
-            {detail !== undefined && <p className="text-petit text-tertiary">{detail}</p>}
+            {detail !== undefined && <p className="text-16 text-tertiary">{detail}</p>}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button

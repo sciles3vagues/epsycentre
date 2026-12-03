@@ -15,10 +15,10 @@ const { text, sessions, trailing } = parseGroupDescription(description);
 <!-- Expands in place (hover and click, src/scripts/group-pills.ts) and pushes the rows below down. -->
 <div class="w-62.5 md:w-59.25">
   <details data-group-pill class={`${styles.pill} rounded-card border border-secondary bg-white`}>
-    <summary class="flex cursor-pointer list-none items-center justify-center px-5 py-2.5 text-center font-sans text-nom-mobile text-secondary md:min-h-23 md:p-5 md:text-nom [&::-webkit-details-marker]:hidden">
+    <summary class="flex cursor-pointer list-none items-center justify-center px-5 py-2.5 text-center font-sans text-18 font-semibold text-secondary md:min-h-23 md:p-5 md:text-24/6.5 [&::-webkit-details-marker]:hidden">
       {name}
     </summary>
-    <p class="px-5 pb-4 text-center text-petit text-secondary-strong">
+    <p class="px-5 pb-4 text-center text-16 text-secondary-strong">
       {text}
       {sessions !== undefined && (
         <>

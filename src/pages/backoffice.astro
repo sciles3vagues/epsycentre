@@ -20,7 +20,7 @@ const drafts = isLoggedIn ? await Astro.callAction(actions.admin.getDrafts, {}) 
 const error = loginResult?.error;
 const loginError = error === undefined ? undefined : isInputError(error) ? 'Saisissez le mot de passe.' : error.message;
 const ERROR_ID = 'mot-de-passe-erreur';
-const TITLE = 'font-heading text-grand-mobile md:typo-grand';
+const TITLE = 'font-heading text-24 font-bold md:text-36';
 ---
 
 <BackofficeLayout title="Back-office">
@@ -57,7 +57,7 @@ const TITLE = 'font-heading text-grand-mobile md:typo-grand';
           required
           aria-invalid={loginError === undefined ? undefined : 'true'}
           aria-describedby={loginError === undefined ? undefined : ERROR_ID}
-          class="rounded-lg border border-noir/15 bg-white px-4 py-3 text-corps-mobile focus-visible:outline-tertiary"
+          class="rounded-lg border border-noir/15 bg-white px-4 py-3 text-18 focus-visible:outline-tertiary"
         />
         {loginError !== undefined && (
           <p id={ERROR_ID} role="alert" class="text-mandarine">
