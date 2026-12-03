@@ -4,8 +4,7 @@ export const SITE = {
   lang: 'fr',
   description: 'Epsycentre — description à compléter (150 à 160 caractères pour les moteurs de recherche).',
   defaultOgImage: '/og-default.png',
-  // TODO: replace with the real booking URL (e.g. Doctolib) once provided.
-  bookingUrl: '#acces',
+  bookingModalId: 'prise-rdv',
   address: {
     street: '5 Rue Guy Petit',
     postalCode: '64200',

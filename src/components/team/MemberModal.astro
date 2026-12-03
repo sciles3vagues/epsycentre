@@ -1,15 +1,13 @@
 ---
-import CalendarCheckIcon from '@/assets/icons/calendar-check.svg';
 import ClipboardListIcon from '@/assets/icons/clipboard-list.svg';
 import HouseIcon from '@/assets/icons/house.svg';
-import LinkIcon from '@/assets/icons/link.svg';
-import MailIcon from '@/assets/icons/mail.svg';
-import PhoneIcon from '@/assets/icons/phone.svg';
 import UsersIcon from '@/assets/icons/users.svg';
+import { DETAIL_ICON, DETAIL_TERM } from '@/components/team/detail-classes';
 import MemberPhoto from '@/components/team/MemberPhoto.astro';
+import RdvDetail from '@/components/team/RdvDetail.astro';
 import Cta from '@/components/ui/Cta.astro';
 import Modal from '@/components/ui/Modal.astro';
-import { capitalizeFirst, formatPhone } from '@/lib/format-text';
+import { capitalizeFirst } from '@/lib/format-text';
 
 import type { CollectionEntry } from 'astro:content';
 
@@ -27,11 +25,6 @@ const DETAILS = [
   { label: 'Problématiques', value: problematiques, icon: ClipboardListIcon },
   { label: 'Modalités de consultation', value: modalites, icon: HouseIcon },
 ];
-
-const RDV_ICON = { phone: PhoneIcon, email: MailIcon, url: LinkIcon } as const;
-const telHref = (phone: string): string => `tel:${phone.replace(/[\s.-]/g, '')}`;
-const DT = 'flex items-center gap-2 font-semibold';
-const ICON = 'size-5 shrink-0 text-mandarine';
 ---
 
 <Modal id={modalId} labelledBy={titleId}>
@@ -55,49 +48,14 @@ const ICON = 'size-5 shrink-0 text-mandarine';
       <dl class="flex flex-col gap-4">
         {DETAILS.map(({ label, value, icon: Icon }) => (
           <div>
-            <dt class={DT}>
-              <Icon aria-hidden="true" focusable="false" class={ICON} />
+            <dt class={DETAIL_TERM}>
+              <Icon aria-hidden="true" focusable="false" class={DETAIL_ICON} />
               {label}
             </dt>
             <dd class="pl-7">{capitalizeFirst(value)}</dd>
           </div>
         ))}
-        <div>
-          <dt class={DT}>
-            <CalendarCheckIcon aria-hidden="true" focusable="false" class={ICON} />
-            Prise de RDV
-          </dt>
-          <dd class="pl-7">
-            <ul class="flex flex-col gap-1">
-              {rdv.map(({ type, value }) => {
-                const Icon = RDV_ICON[type];
-                return (
-                  <li class="flex items-center gap-2">
-                    <Icon aria-hidden="true" focusable="false" class="size-4 shrink-0 text-tertiary" />
-                    {type === 'url' ? (
-                      <a
-                        href={value}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-tertiary underline underline-offset-4"
-                      >
-                        Prendre RDV en ligne
-                        <span class="sr-only"> (nouvel onglet)</span>
-                      </a>
-                    ) : (
-                      <a
-                        href={type === 'phone' ? telHref(value) : `mailto:${value}`}
-                        class="text-tertiary underline underline-offset-4"
-                      >
-                        {type === 'phone' ? formatPhone(value) : value}
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </dd>
-        </div>
+        <RdvDetail rdv={rdv} />
       </dl>
     </div>
   </div>

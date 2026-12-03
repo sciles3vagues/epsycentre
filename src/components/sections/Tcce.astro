@@ -7,9 +7,9 @@ import PinIcon from '@/assets/icons/pin.svg';
 import TherapieIcon from '@/assets/icons/therapie.svg';
 import schemaTcce from '@/assets/images/tcce/schema-tcce.png';
 import FlecheParcoursReel from '@/assets/tcce/fleche-parcours-reel.svg';
+import BookingCta from '@/components/booking/BookingCta.astro';
 import ParcoursBulles from '@/components/tcce/ParcoursBulles.astro';
 import TcceScreen from '@/components/tcce/TcceScreen.astro';
-import Cta from '@/components/ui/Cta.astro';
 import { SITE } from '@/config/site';
 
 const WHAT_IS_IT = [
@@ -86,7 +86,7 @@ const TITLE_H3 = 'font-heading text-24 font-bold md:text-36';
               </li>
             ))}
           </ul>
-          <Cta href={SITE.bookingUrl}>Prendre RDV</Cta>
+          <BookingCta />
         </div>
         <Image
           src={schemaTcce}
@@ -131,9 +131,16 @@ const TITLE_H3 = 'font-heading text-24 font-bold md:text-36';
                 <h4 class="font-bold">{title}</h4>
                 <p>{text}</p>
                 {hasBookingLink && (
-                  <a href={SITE.bookingUrl} class="underline underline-offset-4">
+                  <button
+                    type="button"
+                    data-dialog-open={SITE.bookingModalId}
+                    aria-haspopup="dialog"
+                    aria-controls={SITE.bookingModalId}
+                    aria-expanded="false"
+                    class="self-start underline underline-offset-4"
+                  >
                     Cliquez ici<span class="sr-only"> pour prendre rendez-vous</span>
-                  </a>
+                  </button>
                 )}
               </div>
             </li>
@@ -155,7 +162,7 @@ const TITLE_H3 = 'font-heading text-24 font-bold md:text-36';
           class="h-auto max-h-[35dvh] w-full"
         />
       </div>
-      <Cta href={SITE.bookingUrl}>Prendre RDV</Cta>
+      <BookingCta />
     </TcceScreen>
   </div>
 </section>

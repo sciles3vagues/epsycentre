@@ -1,6 +1,5 @@
 ---
-import Cta from '@/components/ui/Cta.astro';
-import { SITE } from '@/config/site';
+import BookingCta from '@/components/booking/BookingCta.astro';
 import { cn } from '@/lib/cn';
 
 import type { Props as CtaProps } from '@/components/ui/Cta.astro';
@@ -72,9 +71,5 @@ const TITLE_COLOR: Record<Tone, string> = {
     </div>
   )}
 
-  {hasCta && (
-    <Cta href={SITE.bookingUrl} tone={resolvedTone} variant={ctaVariant}>
-      Prendre RDV
-    </Cta>
-  )}
+  {hasCta && <BookingCta tone={resolvedTone} variant={ctaVariant} />}
 </section>

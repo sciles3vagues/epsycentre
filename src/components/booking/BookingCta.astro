@@ -1,0 +1,18 @@
+---
+import Cta from '@/components/ui/Cta.astro';
+import { SITE } from '@/config/site';
+
+import type { Props as CtaProps } from '@/components/ui/Cta.astro';
+
+type Props = Pick<CtaProps, 'tone' | 'variant' | 'class'>;
+---
+
+<Cta
+  {...Astro.props}
+  data-dialog-open={SITE.bookingModalId}
+  aria-haspopup="dialog"
+  aria-controls={SITE.bookingModalId}
+  aria-expanded="false"
+>
+  Prendre RDV
+</Cta>

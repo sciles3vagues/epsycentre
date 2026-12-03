@@ -1,0 +1,61 @@
+---
+import CalendarCheckIcon from '@/assets/icons/calendar-check.svg';
+import LinkIcon from '@/assets/icons/link.svg';
+import MailIcon from '@/assets/icons/mail.svg';
+import PhoneIcon from '@/assets/icons/phone.svg';
+import { DETAIL_ICON, DETAIL_TERM } from '@/components/team/detail-classes';
+import { formatPhone } from '@/lib/format-text';
+
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  rdv: CollectionEntry<'team'>['data']['rdv'];
+}
+
+const { rdv } = Astro.props;
+
+const RDV_ICON = { phone: PhoneIcon, email: MailIcon, url: LinkIcon } as const;
+const telHref = (phone: string): string => `tel:${phone.replace(/[\s.-]/g, '')}`;
+---
+
+<!-- A term/description group: render it inside a <dl>. -->
+<div>
+  <dt class={DETAIL_TERM}>
+    <CalendarCheckIcon aria-hidden="true" focusable="false" class={DETAIL_ICON} />
+    Prise de RDV
+  </dt>
+  {rdv.length === 0 ? (
+    <dd class="pl-7">Non renseignée pour le moment.</dd>
+  ) : (
+    <dd class="pl-7">
+      <ul class="flex flex-col gap-1">
+        {rdv.map(({ type, value }) => {
+          const Icon = RDV_ICON[type];
+          return (
+            <li class="flex items-center gap-2">
+              <Icon aria-hidden="true" focusable="false" class="size-4 shrink-0 text-tertiary" />
+              {type === 'url' ? (
+                <a
+                  href={value}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-tertiary underline underline-offset-4"
+                >
+                  Prendre RDV en ligne
+                  <span class="sr-only"> (nouvel onglet)</span>
+                </a>
+              ) : (
+                <a
+                  href={type === 'phone' ? telHref(value) : `mailto:${value}`}
+                  class="text-tertiary underline underline-offset-4"
+                >
+                  {type === 'phone' ? formatPhone(value) : value}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </dd>
+  )}
+</div>
