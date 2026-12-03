@@ -56,7 +56,7 @@ const SCHEMA_ALT =
   'Schéma de la thérapie cognitive, comportementale et émotionnelle : trois cercles reliés par des flèches à double sens. Nos pensées créent des émotions ; nos pensées créent un comportement ; notre comportement crée des pensées.';
 
 const BOX = 'rounded-card border-2 border-texte-clair';
-const TITLE_H3 = 'font-heading text-grand-mobile md:typo-grand';
+const TITLE_H3 = 'font-heading text-24 font-bold md:text-36';
 ---
 
 <!--
@@ -78,7 +78,7 @@ const TITLE_H3 = 'font-heading text-grand-mobile md:typo-grand';
       <div class="flex w-full flex-col gap-12.5 md:flex-row md:items-center md:gap-12">
         <div class={`${BOX} flex flex-col items-start gap-5 p-5.5 md:flex-1 md:gap-9 md:p-12.5`}>
           <h3 class={TITLE_H3}>Les TCCE, c’est quoi ?</h3>
-          <ul class="flex flex-col gap-2.5 text-corps-mobile md:text-corps">
+          <ul class="flex flex-col gap-2.5 text-18 md:text-20">
             {WHAT_IS_IT.map(item => (
               <li>
                 <ArrowIcon aria-hidden="true" focusable="false" class="mr-1.5 inline size-[1em] align-[-0.125em]" />
@@ -105,7 +105,7 @@ const TITLE_H3 = 'font-heading text-grand-mobile md:typo-grand';
     <TcceScreen>
       <div class={`${BOX} flex w-full flex-col gap-5 p-5.5 md:flex-row md:items-center md:p-12.5`}>
         <h3 class={`${TITLE_H3} md:flex-1`}>Pour qui ?</h3>
-        <ul class="flex flex-col gap-2.5 text-corps-mobile md:flex-1 md:text-corps">
+        <ul class="flex flex-col gap-2.5 text-18 md:flex-1 md:text-20">
           {FOR_WHOM.map(item => (
             <li>
               <ArrowIcon aria-hidden="true" focusable="false" class="mr-1.5 inline size-[1em] align-[-0.125em]" />
@@ -127,7 +127,7 @@ const TITLE_H3 = 'font-heading text-grand-mobile md:typo-grand';
               class="flex items-start gap-6.25 rounded-box border-2 border-texte-clair p-3 md:p-6.25"
             >
               <Icon aria-hidden="true" focusable="false" class="h-auto w-9 shrink-0 md:w-10.25" />
-              <div class="flex flex-col gap-2.5 text-corps-mobile md:text-corps">
+              <div class="flex flex-col gap-2.5 text-18 md:text-20">
                 <h4 class="font-bold">{title}</h4>
                 <p>{text}</p>
                 {hasBookingLink && (
@@ -147,7 +147,7 @@ const TITLE_H3 = 'font-heading text-grand-mobile md:typo-grand';
     </TcceScreen>
 
     <TcceScreen hasTitle={false}>
-      <p class="text-center text-corps-mobile md:text-corps">Mais en réalité, ça ressemble plus à ça :</p>
+      <p class="text-center text-18 md:text-20">Mais en réalité, ça ressemble plus à ça :</p>
       <div data-reveal="wipe" style="--reveal-wipe-duration: 2000ms" class="w-full">
         <FlecheParcoursReel
           role="img"

@@ -29,18 +29,18 @@ const { name, jobTitle, photo, modalId } = Astro.props;
   />
   <p
     aria-hidden="true"
-    class="invisible hidden p-3 font-sans md:pr-13 text-nom-mobile md:block md:text-nom md:[@media(hover:none)]:hidden"
+    class="invisible hidden p-3 font-sans md:pr-13 text-18 font-semibold md:block md:text-24/6.5 md:[@media(hover:none)]:hidden"
   >
     {name}
   </p>
 
   <div class="contents md:absolute md:inset-x-0 md:bottom-0 md:block md:bg-fond md:p-3 md:[@media(hover:none)]:relative md:[@media(hover:none)]:flex-1">
-    <h3 class="col-start-1 row-start-2 box-content line-clamp-2 h-10 pt-3 pr-11 pl-3 font-sans text-nom-carte-mobile text-noir md:box-border md:line-clamp-none md:h-auto md:p-0 md:pr-10 md:text-nom">
+    <h3 class="col-start-1 row-start-2 box-content line-clamp-2 h-10 pt-3 pr-11 pl-3 font-sans text-16 font-semibold text-noir md:box-border md:line-clamp-none md:h-auto md:p-0 md:pr-10 md:text-24/6.5">
       {name}
     </h3>
     <div class="contents md:grid md:grid-rows-[0fr] md:group-focus-within/card:grid-rows-[1fr] md:group-hover/card:grid-rows-[1fr] md:motion-safe:transition-[grid-template-rows] md:motion-safe:duration-300 md:motion-safe:ease-in-out md:[@media(hover:none)]:grid-rows-[1fr]">
       <div class="contents md:flex md:min-h-0 md:flex-col md:items-start md:gap-2.5 md:overflow-hidden md:pb-1">
-        <p class="col-start-1 row-start-3 box-content line-clamp-2 h-9 px-3 pt-2 pb-3 text-metier-mobile text-noir uppercase md:box-border md:line-clamp-none md:h-auto md:p-0 md:pt-2.5 md:text-petit">
+        <p class="col-start-1 row-start-3 box-content line-clamp-2 h-9 px-3 pt-2 pb-3 text-14 text-noir uppercase md:box-border md:line-clamp-none md:h-auto md:p-0 md:pt-2.5 md:text-16">
           {jobTitle}
         </p>
         <button
@@ -55,7 +55,7 @@ const { name, jobTitle, photo, modalId } = Astro.props;
           <PlusCircleIcon
             aria-hidden="true"
             focusable="false"
-            class="size-5 md:size-7 md:motion-safe:[&_*]:transition-colors md:group-hover/card:[&_circle]:fill-mandarine md:group-hover/card:[&_path]:stroke-texte-clair md:group-focus-within/card:[&_circle]:fill-mandarine md:group-focus-within/card:[&_path]:stroke-texte-clair"
+            class="size-5 md:size-7 md:motion-safe:**:transition-colors md:group-hover/card:[&_circle]:fill-mandarine md:group-hover/card:[&_path]:stroke-texte-clair md:group-focus-within/card:[&_circle]:fill-mandarine md:group-focus-within/card:[&_path]:stroke-texte-clair"
           />
           <span class="sr-only">Plus d’informations et prendre RDV : {name}</span>
         </button>

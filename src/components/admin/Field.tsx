@@ -69,7 +69,7 @@ export function Field({
         />
       )}
       {error !== undefined && (
-        <p id={errorId} role="alert" className="text-erreur text-danger">
+        <p id={errorId} role="alert" className="text-12 text-danger">
           {error}
         </p>
       )}

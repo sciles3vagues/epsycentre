@@ -56,7 +56,7 @@ export function useConfirm(): [
       onClose={handleClose}
       className="m-auto max-w-md rounded-card bg-white p-6 backdrop:bg-noir/50"
     >
-      <p id={messageId} className="text-corps-mobile">
+      <p id={messageId} className="text-18">
         {request?.message}
       </p>
       <div className="mt-6 flex flex-wrap justify-end gap-3">

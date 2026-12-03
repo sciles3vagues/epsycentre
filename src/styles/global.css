@@ -23,53 +23,26 @@
   --color-tertiary-strong: #2b71d2;
   --color-mandarine-strong: #b25b36;
 
-  --text-titre: 3rem;
-  --text-titre--line-height: 3.125rem;
-  --text-titre--font-weight: 700;
-  --text-titre-mobile: 2.125rem;
-  --text-titre-mobile--line-height: 2.25rem;
-  --text-titre-mobile--font-weight: 700;
-  --text-hero-mobile: 1.5rem;
-  --text-hero-mobile--line-height: 1.75rem;
-  --text-hero-mobile--font-weight: 700;
-  --text-grand: 2.25rem;
-  --text-grand--line-height: 2.5rem;
-  --text-grand--font-weight: 700;
-  --text-grand-mobile: 1.5rem;
-  --text-grand-mobile--line-height: 1.75rem;
-  --text-grand-mobile--font-weight: 700;
-  --text-bouton: 1.5rem;
-  --text-bouton--line-height: 1.75rem;
-  --text-bouton--font-weight: 500;
-  --text-bouton-mobile: 1rem;
-  --text-bouton-mobile--line-height: 1rem;
-  --text-bouton-mobile--font-weight: 400;
-  --text-nom: 1.5rem;
-  --text-nom--line-height: 1.625rem;
-  --text-nom--font-weight: 600;
-  --text-nom-mobile: 1.125rem;
-  --text-nom-mobile--line-height: 1.25rem;
-  --text-nom-mobile--font-weight: 600;
-  /* Team cards on mobile (client request): name 16px, job title 14px. */
-  --text-nom-carte-mobile: 1rem;
-  --text-nom-carte-mobile--line-height: 1.25rem;
-  --text-nom-carte-mobile--font-weight: 600;
-  --text-metier-mobile: 0.875rem;
-  --text-metier-mobile--line-height: 1.125rem;
-  --text-metier-mobile--font-weight: 400;
-  --text-corps: 1.25rem;
-  --text-corps--line-height: 1.625rem;
-  --text-corps--font-weight: 400;
-  --text-corps-mobile: 1.125rem;
-  --text-corps-mobile--line-height: 1.25rem;
-  --text-corps-mobile--font-weight: 400;
-  --text-petit: 1rem;
-  --text-petit--line-height: 1.25rem;
-  --text-petit--font-weight: 400;
-  /* Back office field errors: 12px, regular weight. */
-  --text-erreur: 0.75rem;
-  --text-erreur--line-height: 1rem;
-  --text-erreur--font-weight: 400;
+  /* Named by px size from Figma, values in rem so they follow the user's font size. Weight is set with font-* utilities. */
+  --text-*: initial;
+  --text-12: 0.75rem;
+  --text-12--line-height: 1rem;
+  --text-14: 0.875rem;
+  --text-14--line-height: 1.125rem;
+  --text-16: 1rem;
+  --text-16--line-height: 1.25rem;
+  --text-18: 1.125rem;
+  --text-18--line-height: 1.25rem;
+  --text-20: 1.25rem;
+  --text-20--line-height: 1.625rem;
+  --text-24: 1.5rem;
+  --text-24--line-height: 1.75rem;
+  --text-34: 2.125rem;
+  --text-34--line-height: 2.25rem;
+  --text-36: 2.25rem;
+  --text-36--line-height: 2.5rem;
+  --text-48: 3rem;
+  --text-48--line-height: 3.125rem;
 
   --radius-card: 1.875rem;
   --radius-box: 1.25rem;
@@ -82,25 +55,6 @@
       transform: translateX(-50%);
     }
   }
-}
-
-@utility typo-titre {
-  @apply font-heading text-titre;
-}
-@utility typo-grand {
-  @apply font-heading text-grand;
-}
-@utility typo-bouton {
-  @apply font-heading text-bouton;
-}
-@utility typo-nom {
-  @apply font-sans text-nom;
-}
-@utility typo-corps {
-  @apply font-sans text-corps;
-}
-@utility typo-petit {
-  @apply font-sans text-petit;
 }
 
 /* Angle override: `bg-gradient-tcce [--gradient-angle:169deg]` (footer). */
@@ -173,7 +127,7 @@ html[data-reveal-ready] [data-reveal='wipe'] {
   }
 
   body {
-    @apply bg-white typo-corps text-noir antialiased;
+    @apply bg-white font-sans text-20 text-noir antialiased;
   }
 
   h1,

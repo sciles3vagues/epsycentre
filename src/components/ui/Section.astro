@@ -58,13 +58,11 @@ const TITLE_COLOR: Record<Tone, string> = {
   )}
 >
   <div class="flex flex-col items-center gap-3 text-center md:gap-5.75">
-    <h2 id={titleId} class={cn('font-heading text-titre-mobile uppercase md:typo-titre', TITLE_COLOR[resolvedTone])}>
+    <h2 id={titleId} class={cn('font-heading text-34 font-bold uppercase md:text-48', TITLE_COLOR[resolvedTone])}>
       {title}
     </h2>
     {description !== undefined && (
-      <p class={cn('max-w-222.5 text-corps-mobile md:text-corps', isGradient ? 'text-texte-clair' : 'text-noir')}>
-        {description}
-      </p>
+      <p class={cn('max-w-222.5 text-18 md:text-20', isGradient ? 'text-texte-clair' : 'text-noir')}>{description}</p>
     )}
   </div>
 

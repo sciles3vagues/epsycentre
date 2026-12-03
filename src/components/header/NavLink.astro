@@ -11,7 +11,7 @@ interface Props {
 const { href, label, class: className } = Astro.props;
 ---
 
-<a href={href} class={cn('group/link grid font-heading text-bouton', className)}>
+<a href={href} class={cn('group/link grid font-heading text-24 font-medium', className)}>
   <span class="col-start-1 row-start-1 group-hover/link:font-bold group-focus-visible/link:font-bold motion-safe:transition-[font-weight] motion-safe:duration-300 motion-safe:ease-in-out">
     {label}
   </span>

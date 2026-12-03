@@ -40,11 +40,11 @@ const ACCESS_INFO: AccessInfo[] = [
     <ul class="flex flex-col gap-5.25 md:flex-1">
       {ACCESS_INFO.map(info => (
         <li class="flex flex-col gap-2.5 rounded-box border border-tertiary p-6.25 text-tertiary">
-          <h3 class="font-sans text-nom-mobile md:text-nom">{info.title}</h3>
+          <h3 class="font-sans text-18 font-semibold md:text-24/6.5">{info.title}</h3>
           {'isAddress' in info ? (
-            <AddressLink class="text-corps-mobile md:text-corps" />
+            <AddressLink class="text-18 md:text-20" />
           ) : (
-            <ul class="flex flex-col gap-1 text-corps-mobile md:text-corps">
+            <ul class="flex flex-col gap-1 text-18 md:text-20">
               {info.items.map(item => (
                 <li>{item}</li>
               ))}

@@ -54,7 +54,7 @@ export function GroupeForm({ groupe, isNew, isBusy, onSave, onCancel }: Props) {
 
   return (
     <form ref={formRef} noValidate className={PANEL} onSubmit={handleSubmit}>
-      <h3 ref={headingRef} tabIndex={-1} className="font-heading text-nom-mobile md:text-nom">
+      <h3 ref={headingRef} tabIndex={-1} className="font-heading text-18 font-semibold md:text-24/6.5">
         {isNew ? 'Nouveau groupe' : `Modifier « ${groupe.name} »`}
       </h3>
       <Field
