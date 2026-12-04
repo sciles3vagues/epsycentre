@@ -20,6 +20,7 @@ export default defineConfig({
     // Dev server: the Netlify adapter has no `astro preview`, and dev emulates Netlify Blobs.
     // --ignore-lock: one-off foreground server, even if a dev server already runs on 4321.
     command: `pnpm astro dev --port ${PORT} --ignore-lock`,
+    env: { E2E: '1' },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 120_000,

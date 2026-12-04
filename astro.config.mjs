@@ -12,6 +12,8 @@ export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'never',
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  // Off for Playwright (E2E=1): its shadow-DOM panels add h1s and nodes that locators and axe would see.
+  devToolbar: { enabled: process.env.E2E === undefined },
   // Edge Functions aren't used; their local emulation needs a matching Deno install.
   adapter: netlify({ devFeatures: { edgeFunctions: false, images: true, environmentVariables: false } }),
   integrations: [
