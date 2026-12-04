@@ -139,10 +139,13 @@ const bitmapSrc = (layout: string, slug: string): string => {
 ---
 
 <!-- Desktop: as wide as the viewport and the height left under the title allow (--ratio = desktop viewBox ratio),
-     so on large screens it outgrows the screen's content column. Pulled 50px closer to the title to grow a bit more. -->
+     so on large screens it outgrows the screen's content column. When stacked (not pinned), it is never narrower than
+     the other screens' content (65rem), even if it then gets taller than the viewport. When pinned, the height is the space actually left
+     under the title (100cqh, see TcceScreen isFillHeight) and it is pulled up to 10px under the title; otherwise it is
+     pulled 50px closer to the title to grow a bit more. -->
 <div
   style={`--ratio: ${desktopRatio}`}
-  class="mx-auto w-full max-w-229.75 md:-mt-12.5 md:w-[min(100vw-7.5rem,90rem,(100dvh-16.875rem)*var(--ratio))] md:max-w-none md:shrink-0"
+  class="w-full max-w-229.75 md:-mt-12.5 md:w-[min(100vw-7.5rem,90rem,max(65rem,(100dvh-16.875rem)*var(--ratio)))] md:max-w-none md:group-data-[pinned=true]/tcce:-mt-[calc(var(--screen-gap)-0.625rem)] md:group-data-[pinned=true]/tcce:w-[min(100vw-7.5rem,90rem,(100cqh+var(--screen-gap)-0.625rem)*var(--ratio))] md:shrink-0"
 >
   <ol class="sr-only">
     {BUBBLES.map(bubble => (
