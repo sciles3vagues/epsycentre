@@ -3,6 +3,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 import MenuIcon from '@/assets/icons/menu.svg';
 import LogoEpsycentre from '@/assets/logo/logo-epsycentre.svg';
 import LogoSymbole from '@/assets/logo/logo-symbole.svg';
+import BookingCta from '@/components/booking/BookingCta.astro';
 import NavLink from '@/components/header/NavLink.astro';
 import HomeLink from '@/components/ui/HomeLink.astro';
 import IconButton from '@/components/ui/IconButton.astro';
@@ -19,19 +20,21 @@ const MENU_ID = 'menu-mobile';
     <LogoSymbole aria-hidden="true" focusable="false" class="hidden size-6 group-data-[scrolled=true]/header:block" />
   </HomeLink>
 
-  <IconButton
-    label="Ouvrir le menu"
-    data-dialog-open={MENU_ID}
-    aria-haspopup="dialog"
-    aria-controls={MENU_ID}
-    aria-expanded="false"
-  >
-    <MenuIcon aria-hidden="true" focusable="false" class="size-8.5" />
-  </IconButton>
+  <div class="flex items-center gap-2">
+    <IconButton
+      label="Ouvrir le menu"
+      data-dialog-open={MENU_ID}
+      aria-haspopup="dialog"
+      aria-controls={MENU_ID}
+      aria-expanded="false"
+    >
+      <MenuIcon aria-hidden="true" focusable="false" class="size-8.5" />
+    </IconButton>
+  </div>
 </div>
 
 <Sheet id={MENU_ID} label="Menu" closeAt={MEDIA.desktopHeader} class="bg-gradient-tcce text-texte-clair">
-  <div class="flex min-h-full flex-col gap-37.5 px-5 py-10">
+  <div class="flex min-h-full flex-col px-5 py-10">
     <div class="flex items-center justify-between">
       <HomeLink>
         <LogoEpsycentre aria-hidden="true" focusable="false" class="h-auto w-50" />
@@ -41,7 +44,7 @@ const MENU_ID = 'menu-mobile';
       </IconButton>
     </div>
 
-    <nav aria-label="Navigation principale">
+    <nav aria-label="Navigation principale" class="mt-37.5">
       <ul class="flex flex-col items-center text-center">
         {NAV_LINKS.map(link => (
           <li>
@@ -54,5 +57,9 @@ const MENU_ID = 'menu-mobile';
         ))}
       </ul>
     </nav>
+
+    <div class="mt-auto flex justify-center pt-10">
+      <BookingCta />
+    </div>
   </div>
 </Sheet>
