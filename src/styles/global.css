@@ -104,8 +104,9 @@ html[data-reveal-ready] [data-reveal='wipe'] {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    /* Keeps anchor targets and focused elements clear of the fixed header (WCAG 2.4.11). */
+    /* Keeps anchor targets and focused elements clear of the fixed header and booking button (WCAG 2.4.11). */
     scroll-padding-top: 4.5rem;
+    scroll-padding-bottom: 5rem;
 
     @variant xl {
       scroll-padding-top: 6.5rem;

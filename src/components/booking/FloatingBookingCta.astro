@@ -1,0 +1,12 @@
+---
+import BookingCta from '@/components/booking/BookingCta.astro';
+---
+
+<aside aria-label="Prise de rendez-vous" class="fixed right-4 bottom-4 z-40 md:right-6 md:bottom-6">
+  <!-- Stays opaque on hover/focus: page content scrolls behind it. -->
+  <BookingCta
+    tone="clair"
+    variant="solid"
+    class="min-w-0 border-mandarine text-14/4 md:min-w-0 md:text-16/4 shadow-lg hover:bg-mandarine focus-visible:bg-mandarine focus-visible:ring-noir"
+  />
+</aside>

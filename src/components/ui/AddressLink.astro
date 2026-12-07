@@ -9,7 +9,8 @@ interface Props {
 const { class: className } = Astro.props;
 const { street, postalCode, city } = SITE.address;
 const fullAddress = `${street}, ${postalCode} ${city}`;
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+const mapsUrl =
+  'https://www.google.com/maps/place/EPSYCENTRE/@43.4783333,-1.5559868,869m/data=!3m3!1e3!4b1!5s0xd516ad6a1de9a6b:0x824ae99908893ac5!4m6!3m5!1s0xd516ba156506bc7:0xe907e42caa381dd8!8m2!3d43.4783333!4d-1.5559868!16s%2Fg%2F11p2v_zlv1';
 ---
 
 <address class={cn('not-italic', className)}>

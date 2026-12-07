@@ -1,23 +1,28 @@
 ---
 import LogoEpsycentre from '@/assets/logo/logo-epsycentre.svg';
+import HeaderBookingCta from '@/components/header/HeaderBookingCta.astro';
 import NavLink from '@/components/header/NavLink.astro';
 import HomeLink from '@/components/ui/HomeLink.astro';
 import { NAV_LINKS } from '@/config/navigation';
 ---
 
-<div class="hidden items-center justify-between px-12.5 pt-12.5 group-data-[scrolled=true]/header:py-6 transition-[padding] duration-500 ease-in-out xl:flex">
-  <HomeLink class="shrink-0">
-    <LogoEpsycentre aria-hidden="true" focusable="false" class="h-auto w-80" />
+<div class="hidden grid-cols-[1fr_auto_1fr] items-center gap-x-6 px-12.5 pt-12.5 group-data-[scrolled=true]/header:py-6 transition-[padding] duration-500 ease-in-out xl:grid">
+  <HomeLink class="justify-self-start">
+    <LogoEpsycentre aria-hidden="true" focusable="false" class="h-auto w-52" />
   </HomeLink>
 
   <!-- Fluid gap: 8px @1280 → 16px @1440 (Figma) → max 24px. -->
-  <nav aria-label="Navigation principale" class="pl-8">
-    <ul class="flex items-center justify-end gap-x-[clamp(0.5rem,5vw-3.5rem,1.5rem)]">
+  <nav aria-label="Navigation principale">
+    <ul class="flex items-center justify-center gap-x-[clamp(0.5rem,5vw-3.5rem,1.5rem)]">
       {NAV_LINKS.map(({ label, href }) => (
         <li>
-          <NavLink href={href} label={label} class="p-2 whitespace-nowrap" />
+          <NavLink href={href} label={label} class="p-2 text-18 whitespace-nowrap" />
         </li>
       ))}
     </ul>
   </nav>
+
+  <div class="justify-self-end">
+    <HeaderBookingCta />
+  </div>
 </div>
