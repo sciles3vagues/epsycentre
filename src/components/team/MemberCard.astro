@@ -24,18 +24,12 @@ const { name, jobTitle, photo, modalId } = Astro.props;
   <MemberPhoto
     photo={photo}
     name={name}
-    sizes="(min-width: 768px) 326px, 50vw"
+    sizes="(min-width: 1024px) 15vw, (min-width: 768px) 20vw, 40vw"
     class="col-start-1 row-start-1 aspect-898/1246 w-full object-cover"
   />
-  <p
-    aria-hidden="true"
-    class="invisible hidden p-3 font-sans md:pr-13 text-18 font-semibold md:block md:text-24/6.5 md:[@media(hover:none)]:hidden"
-  >
-    {name}
-  </p>
 
   <div class="contents md:absolute md:inset-x-0 md:bottom-0 md:block md:bg-fond md:p-3 md:[@media(hover:none)]:relative md:[@media(hover:none)]:flex-1">
-    <h3 class="col-start-1 row-start-2 box-content line-clamp-2 h-10 pt-3 pr-11 pl-3 font-sans text-16 font-semibold text-noir md:box-border md:line-clamp-none md:h-auto md:p-0 md:pr-10 md:text-24/6.5">
+    <h3 class="col-start-1 row-start-2 box-content line-clamp-2 h-10 pt-2 pr-11 pl-3 font-sans text-16 font-semibold text-noir md:box-border md:h-10 md:p-0 md:pr-10 md:text-18">
       {name}
     </h3>
     <div class="contents md:grid md:grid-rows-[0fr] md:group-focus-within/card:grid-rows-[1fr] md:group-hover/card:grid-rows-[1fr] md:motion-safe:transition-[grid-template-rows] md:motion-safe:duration-300 md:motion-safe:ease-in-out md:[@media(hover:none)]:grid-rows-[1fr]">

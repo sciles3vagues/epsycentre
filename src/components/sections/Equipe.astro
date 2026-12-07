@@ -13,9 +13,9 @@ const modalIdOf = (id: string): string => `membre-${id}`;
   {members.length === 0 ? (
     <p class="text-center text-18 md:text-20">La présentation de l’équipe n’est pas disponible pour le moment.</p>
   ) : (
-    <ul class="grid grid-cols-2 gap-x-3 gap-y-9 md:flex md:flex-wrap md:justify-center">
+    <ul class="grid grid-cols-2 gap-x-3 gap-y-9 md:grid-cols-4 md:max-[799px]:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-5 lg:mx-auto lg:max-w-5xl">
       {members.map(member => (
-        <li class="row-span-3 grid grid-rows-subgrid gap-y-0 md:block md:w-81.5">
+        <li class="row-span-3 grid grid-rows-subgrid gap-y-0 md:block">
           <MemberCard
             name={member.data.name}
             jobTitle={member.data.jobTitle}
