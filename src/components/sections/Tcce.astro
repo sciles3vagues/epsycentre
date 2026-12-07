@@ -1,14 +1,12 @@
 ---
-import { Image } from 'astro:assets';
-
 import ArrowIcon from '@/assets/icons/arrow-right.svg';
 import ObjectifsIcon from '@/assets/icons/objectifs.svg';
 import PinIcon from '@/assets/icons/pin.svg';
 import TherapieIcon from '@/assets/icons/therapie.svg';
-import schemaTcce from '@/assets/images/tcce/schema-tcce.png';
 import FlecheParcoursReel from '@/assets/tcce/fleche-parcours-reel.svg';
 import BookingCta from '@/components/booking/BookingCta.astro';
 import ParcoursBulles from '@/components/tcce/ParcoursBulles.astro';
+import SchemaTcce from '@/components/tcce/SchemaTcce.astro';
 import TcceScreen from '@/components/tcce/TcceScreen.astro';
 import { SITE } from '@/config/site';
 
@@ -52,9 +50,6 @@ const HOW_IT_WORKS = [
   },
 ];
 
-const SCHEMA_ALT =
-  'Schéma de la thérapie cognitive, comportementale et émotionnelle : trois cercles reliés par des flèches à double sens. Nos pensées créent des émotions ; nos pensées créent un comportement ; notre comportement crée des pensées.';
-
 const BOX = 'rounded-card border-2 border-texte-clair';
 const TITLE_H3 = 'font-heading text-24 font-bold md:text-36';
 ---
@@ -88,18 +83,12 @@ const TITLE_H3 = 'font-heading text-24 font-bold md:text-36';
           </ul>
           <BookingCta />
         </div>
-        <Image
-          src={schemaTcce}
-          alt={SCHEMA_ALT}
-          widths={[520, 1040]}
-          sizes="50vw"
-          class="hidden h-auto min-w-0 md:block md:flex-1"
-        />
+        <SchemaTcce class="hidden h-auto min-w-0 md:block md:flex-1" />
       </div>
     </TcceScreen>
 
     <TcceScreen class="md:hidden">
-      <Image src={schemaTcce} alt={SCHEMA_ALT} widths={[362, 724]} sizes="100vw" class="h-auto w-full" />
+      <SchemaTcce class="h-auto w-full" />
     </TcceScreen>
 
     <TcceScreen>

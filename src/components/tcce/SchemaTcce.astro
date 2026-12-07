@@ -1,0 +1,105 @@
+---
+import comportements from '@/assets/tcce/schema/comportements.webp';
+import emotions from '@/assets/tcce/schema/emotions.webp';
+import pensees from '@/assets/tcce/schema/pensees.webp';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+// Positions come from the designer's SVG export ("Premier schéma", 759×724). Text is live so it uses the site's fonts.
+const BUBBLES = [
+  {
+    image: pensees,
+    x: 19.74,
+    y: -9.34,
+    height: 357,
+    textX: 198,
+    textY: 139.5,
+    title: 'Nos pensées',
+    lines: ['créent des', 'émotions et', 'des comportements'],
+  },
+  {
+    image: comportements,
+    x: 125.74,
+    y: 394.66,
+    height: 356,
+    textX: 303,
+    textY: 531.25,
+    title: 'Nos comportements',
+    lines: ['renforcent', 'nos pensées', 'et impactent', 'nos émotions'],
+  },
+  {
+    image: emotions,
+    x: 421.74,
+    y: 97.66,
+    height: 357,
+    textX: 601,
+    textY: 245.92,
+    title: 'Nos émotions',
+    lines: ['entraînent des', 'comportements', 'et des pensées'],
+  },
+];
+
+const TITLE = ['Thérapie Cognitive,', 'Comportementale et', 'Émotionnelle'];
+
+const ARROW_LINES = [
+  'M686.52,413.51c-35.27,58.97-110.93,103.73-224.09,119.71',
+  'M353.17,165.53c3.8-.18,1.78.1,11.39.1,48.09,0,69.58,2.71,110.21,9.6',
+  'M156.07,493.44C61.76,460.87,18.07,410.36,18.07,345.64c0-30.49,13.95-59.24,38.62-84.56',
+];
+
+const ARROW_HEADS = [
+  'M689.53,408.28c-2.34,1.93-5.65,4.09-8.39,5.03l4.97.88,3.26,3.87C688.82,415.22,689.02,411.27,689.53,408.28Z',
+  'M456.45,534.03c2.65-1.46,5.87-3.76,7.75-5.97l-1,4.96,2.41,4.44C463.17,535.91,459.42,534.65,456.45,534.03Z',
+  'M347.14,165.86c2.88.92,6.48,2.56,8.75,4.37l-1.93-4.67,1.51-4.83C353.37,162.73,349.93,164.68,347.14,165.86Z',
+  'M480.72,176.24c-2.98.58-6.74,1.79-9.21,3.31l2.47-4.41-.93-4.97C474.9,172.4,478.08,174.74,480.72,176.24Z',
+  'M161.79,495.38c-2.32-1.95-5.05-4.82-6.47-7.34l.04,5.06-3.21,3.9C154.84,495.94,158.76,495.42,161.79,495.38Z',
+  'M60.97,256.83c-1.26,2.75-2.48,6.51-2.68,9.4l-2.14-4.58-4.58-2.15C54.46,259.31,58.22,258.09,60.97,256.83Z',
+];
+
+const label = `Schéma de la ${TITLE.join(' ').toLowerCase()} : trois cercles reliés par des flèches à double sens. ${BUBBLES.map(
+  ({ title, lines }) => `${title} ${lines.join(' ')}.`
+).join(' ')}`;
+---
+
+<svg
+  viewBox="0 0 759.21 723.94"
+  role="img"
+  aria-label={label}
+  class:list={['font-sans text-texte-clair', className]}
+  fill="currentColor"
+>
+  {BUBBLES.map(({ image, x, y, height }) => (
+    <image href={image.src} x={x} y={y} width="356" height={height} />
+  ))}
+  {ARROW_LINES.map(d => (
+    <path d={d} fill="none" stroke="currentColor" />
+  ))}
+  {ARROW_HEADS.map(d => (
+    <path d={d} />
+  ))}
+  <g font-size="24" text-anchor="middle">
+    <text font-weight="700">
+      {TITLE.map((line, index) => (
+        <tspan x="334.5" y={343 + index * 28.8}>
+          {line}
+        </tspan>
+      ))}
+    </text>
+    {BUBBLES.map(({ textX, textY, title, lines }) => (
+      <text>
+        <tspan x={textX} y={textY} font-weight="700">
+          {title}
+        </tspan>
+        {lines.map((line, index) => (
+          <tspan x={textX} y={textY + 31 + index * 24}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+    ))}
+  </g>
+</svg>
