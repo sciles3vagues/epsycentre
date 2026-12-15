@@ -8,7 +8,7 @@ interface Props {
   class?: string;
 }
 
-const ANGLES = [100, 130, 75, 155, 115];
+const ANGLES = [0, 150, 50, 250, 200];
 
 const { variant = 0, class: className } = Astro.props;
 const angle = ANGLES[variant % ANGLES.length] ?? 100;
@@ -22,6 +22,6 @@ const angle = ANGLES[variant % ANGLES.length] ?? 100;
   <LogoSymbole
     aria-hidden="true"
     focusable="false"
-    class="pointer-events-none absolute -right-[20%] -bottom-[12%] h-auto w-[90%] text-white/30"
+    class="pointer-events-none absolute right-0 bottom-20 h-auto w-[25%] text-white/30"
   />
 </div>
