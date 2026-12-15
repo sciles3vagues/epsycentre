@@ -7,9 +7,10 @@ interface Props {
   jobTitle: string;
   photo: string | undefined;
   modalId: string;
+  photoVariant: number;
 }
 
-const { name, jobTitle, photo, modalId } = Astro.props;
+const { name, jobTitle, photo, modalId, photoVariant } = Astro.props;
 ---
 
 <!--
@@ -25,6 +26,7 @@ const { name, jobTitle, photo, modalId } = Astro.props;
     photo={photo}
     name={name}
     sizes="(min-width: 1024px) 15vw, (min-width: 768px) 20vw, 40vw"
+    variant={photoVariant}
     class="col-start-1 row-start-1 aspect-898/1246 w-full object-cover"
   />
 

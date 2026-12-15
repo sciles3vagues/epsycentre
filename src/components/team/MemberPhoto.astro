@@ -1,15 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 
+import BrandPanel from '@/components/ui/BrandPanel.astro';
+
 interface Props {
-  /** Blobs key of the photo; without one, an empty block keeps the card's portrait shape. */
+  /** Blobs key of the photo; without one, a branded panel stands in. */
   photo: string | undefined;
   name: string;
   sizes: string;
+  /** Varies the fallback panel from one member to the next. */
+  variant?: number;
   class?: string;
 }
 
-const { photo, name, sizes, class: className } = Astro.props;
+const { photo, name, sizes, variant, class: className } = Astro.props;
 
 // Portrait crop done by the Image CDN, same ratio as the card (898:1246), whatever the uploaded photo's shape.
 const WIDTH = 652;
@@ -17,7 +21,7 @@ const HEIGHT = Math.round((WIDTH * 1246) / 898);
 ---
 
 {photo === undefined ? (
-  <div aria-hidden="true" class={`bg-noir/5 ${className ?? ''}`} />
+  <BrandPanel variant={variant} class={className} />
 ) : (
   <Image
     src={`/media/${photo}`}

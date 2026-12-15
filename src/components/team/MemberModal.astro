@@ -14,9 +14,10 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   member: CollectionEntry<'team'>;
   modalId: string;
+  photoVariant: number;
 }
 
-const { member, modalId } = Astro.props;
+const { member, modalId, photoVariant } = Astro.props;
 const { name, jobTitle, description, publics, problematiques, modalites, rdv, photo } = member.data;
 const titleId = `${modalId}-nom`;
 
@@ -33,6 +34,7 @@ const DETAILS = [
       photo={photo}
       name={name}
       sizes="(min-width: 768px) 326px, 200px"
+      variant={photoVariant}
       class="aspect-898/1246 w-50 shrink-0 self-center object-cover md:w-81.5 md:self-auto"
     />
 
