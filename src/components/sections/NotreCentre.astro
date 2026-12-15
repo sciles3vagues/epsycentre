@@ -1,9 +1,21 @@
 ---
+import accueil from '@/assets/images/notre-centre/accueil.jpg';
+import devanture from '@/assets/images/notre-centre/devanture.jpg';
+import espaceAttente from '@/assets/images/notre-centre/espace-attente.jpg';
+import salleLumineuse from '@/assets/images/notre-centre/salle-lumineuse.jpg';
 import Carousel from '@/components/ui/Carousel.astro';
 import Section from '@/components/ui/Section.astro';
 
-// Photos in progress: branded panels stand in until the real ones (with alt text) replace them.
-const SLIDES = [{ alt: '' }, { alt: '' }, { alt: '' }, { alt: '' }];
+const PHOTOS = [
+  {
+    src: devanture,
+    alt: 'Façade du centre Epsycentre à Biarritz : « Thérapies comportementales et cognitives », ouvert de 8h à 20h, le dimanche de 9h à 13h.',
+  },
+  // TODO: placeholder photos from the design ("Image à changer") — replace with real photos and add their alt text.
+  { src: accueil, alt: '' },
+  { src: espaceAttente, alt: '' },
+  { src: salleLumineuse, alt: '' },
+];
 ---
 
 <Section
@@ -13,5 +25,5 @@ const SLIDES = [{ alt: '' }, { alt: '' }, { alt: '' }, { alt: '' }];
   tone="secondary"
   class="relative z-10"
 >
-  <Carousel images={SLIDES} label="Photos du centre" class="-mx-5 md:-mx-12.5" />
+  <Carousel images={PHOTOS} label="Photos du centre" class="-mx-5 md:-mx-12.5" />
 </Section>
