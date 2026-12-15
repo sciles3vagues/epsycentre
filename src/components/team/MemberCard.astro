@@ -28,7 +28,7 @@ const { name, jobTitle, photo, modalId } = Astro.props;
     class="col-start-1 row-start-1 aspect-898/1246 w-full object-cover"
   />
 
-  <div class="contents md:absolute md:inset-x-0 md:bottom-0 md:block md:bg-fond md:p-3 md:[@media(hover:none)]:relative md:[@media(hover:none)]:flex-1">
+  <div class="contents md:absolute md:inset-x-0 md:bottom-0 md:block md:bg-fond md:py-3 md:[@media(hover:none)]:relative md:[@media(hover:none)]:flex-1">
     <h3 class="col-start-1 row-start-2 box-content line-clamp-2 h-10 pt-2 pr-11 pl-3 font-sans text-16 font-semibold text-noir md:box-border md:h-10 md:p-0 md:pr-10 md:text-18">
       {name}
     </h3>
@@ -44,7 +44,7 @@ const { name, jobTitle, photo, modalId } = Astro.props;
           aria-haspopup="dialog"
           aria-controls={modalId}
           aria-expanded="false"
-          class="col-start-1 row-start-2 mt-2.5 mr-1 self-start justify-self-end text-mandarine md:absolute md:top-3 md:right-3 md:m-0"
+          class="col-start-1 row-start-2 mt-2.5 mr-0 self-start justify-self-end text-mandarine md:absolute md:top-3 md:right-0 md:m-0"
         >
           <PlusCircleIcon
             aria-hidden="true"
