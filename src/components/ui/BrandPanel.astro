@@ -1,0 +1,27 @@
+---
+import LogoSymbole from '@/assets/logo/logo-symbole.svg';
+import { cn } from '@/lib/cn';
+
+interface Props {
+  /** Picks the gradient angle, so neighbouring panels don't look identical. */
+  variant?: number;
+  class?: string;
+}
+
+const ANGLES = [0, 150, 50, 250, 200];
+
+const { variant = 0, class: className } = Astro.props;
+const angle = ANGLES[variant % ANGLES.length] ?? 100;
+---
+
+<div
+  aria-hidden="true"
+  class={cn('relative isolate overflow-hidden bg-gradient-tcce', className)}
+  style={`--gradient-angle: ${angle}deg`}
+>
+  <LogoSymbole
+    aria-hidden="true"
+    focusable="false"
+    class="pointer-events-none absolute right-0 bottom-20 h-auto w-[25%] text-white/30"
+  />
+</div>

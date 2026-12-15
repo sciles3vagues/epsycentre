@@ -1,20 +1,33 @@
 ---
-import accueil from '@/assets/images/notre-centre/accueil.jpg';
-import devanture from '@/assets/images/notre-centre/devanture.jpg';
+import cabinetBureauBlanc from '@/assets/images/notre-centre/cabinet-bureau-blanc.jpg';
+import cabinetBureauBois from '@/assets/images/notre-centre/cabinet-bureau-bois.jpg';
+import cabinetFauteuilsVerts from '@/assets/images/notre-centre/cabinet-fauteuils-verts.jpg';
 import espaceAttente from '@/assets/images/notre-centre/espace-attente.jpg';
-import salleLumineuse from '@/assets/images/notre-centre/salle-lumineuse.jpg';
+import salleDeGroupe from '@/assets/images/notre-centre/salle-de-groupe.jpg';
 import Carousel from '@/components/ui/Carousel.astro';
 import Section from '@/components/ui/Section.astro';
 
 const PHOTOS = [
   {
-    src: devanture,
-    alt: 'Façade du centre Epsycentre à Biarritz : « Thérapies comportementales et cognitives », ouvert de 8h à 20h, le dimanche de 9h à 13h.',
+    src: cabinetBureauBois,
+    alt: 'Cabinet de consultation : bureau en bois aux pieds cannelés, deux chaises en tissu beige et tapis aux formes végétales, face à une grande fenêtre.',
   },
-  // TODO: placeholder photos from the design ("Image à changer") — replace with real photos and add their alt text.
-  { src: accueil, alt: '' },
-  { src: espaceAttente, alt: '' },
-  { src: salleLumineuse, alt: '' },
+  {
+    src: cabinetFauteuilsVerts,
+    alt: 'Cabinet de consultation : deux fauteuils verts face à un bureau en bois, sur un tapis jaune, devant une grande fenêtre.',
+  },
+  {
+    src: cabinetBureauBlanc,
+    alt: 'Cabinet de consultation lumineux : bureau ovale blanc, deux chaises en bois et métal noir, ballon d’assise jaune et plantes.',
+  },
+  {
+    src: salleDeGroupe,
+    alt: 'Salle de groupe : tables blanches assemblées entourées de chaises colorées vertes, roses et noires, sous des fenêtres lumineuses.',
+  },
+  {
+    src: espaceAttente,
+    alt: 'Espace d’attente : claustra en bois, bancs en bois, plantes vertes et grande fenêtre.',
+  },
 ];
 ---
 

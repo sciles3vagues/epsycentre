@@ -11,6 +11,8 @@ const SITE_URL = process.env.SITE_URL ?? 'http://localhost:4321';
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'never',
+  // Printed QR codes point here. Keep it forever; 302 so the destination can change.
+  redirects: { '/qr': { status: 302, destination: '/' } },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // Off for Playwright (E2E=1): its shadow-DOM panels add h1s and nodes that locators and axe would see.
   devToolbar: { enabled: process.env.E2E === undefined },

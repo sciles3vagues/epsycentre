@@ -1,16 +1,69 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 
-// TODO: fill in the legal content (scaffold only).
-const SECTIONS = [
-  { id: 'editeur', title: 'Éditeur du site' },
-  { id: 'directeur-publication', title: 'Directeur de la publication' },
-  { id: 'hebergement', title: 'Hébergement' },
-  { id: 'propriete-intellectuelle', title: 'Propriété intellectuelle' },
-  { id: 'donnees-personnelles', title: 'Données personnelles' },
-  { id: 'cookies', title: 'Cookies' },
-  { id: 'credits', title: 'Crédits' },
+interface Practitioner {
+  name: string;
+  details: string;
+}
+
+interface PractitionerGroup {
+  title: string;
+  members: Practitioner[];
+}
+
+const ORDER = 'Inscrit au Tableau du Conseil Départemental de l’Ordre des Médecins (CDOM) des Pyrénées-Atlantiques.';
+const ORDER_F = 'Inscrite au Tableau du Conseil Départemental de l’Ordre des Médecins (CDOM) des Pyrénées-Atlantiques.';
+
+const PRACTITIONER_GROUPS: PractitionerGroup[] = [
+  {
+    title: 'Médecins psychiatres',
+    members: [
+      {
+        name: 'Dr Andy PAUL',
+        details: `Docteur en médecine, spécialisé en psychiatrie. ${ORDER} Numéro RPPS : 10100812493.`,
+      },
+      {
+        name: 'Dr Bruno GONZALES',
+        details: `Docteur en médecine, spécialisé en psychiatrie. ${ORDER} Numéro RPPS : 10002774429.`,
+      },
+      {
+        name: 'Dr Delphine MORIZET',
+        details: `Docteur en médecine, spécialisée en psychiatrie. ${ORDER_F} Numéro RPPS : 10001667574.`,
+      },
+      {
+        name: 'Dr Amandine LE GAC',
+        details: `Docteur en médecine, spécialisée en psychiatrie. ${ORDER_F} Numéro RPPS : 10102206033.`,
+      },
+    ],
+  },
+  {
+    title: 'Psychologues et psychothérapeutes (titres réglementés)',
+    members: [
+      {
+        name: 'Chiara LORENZINI',
+        details: 'Psychologue. RPPS : 10009611160. SIRET : 519139448 (entreprise individuelle).',
+      },
+      {
+        name: 'Rachel ESTRADE',
+        details: 'Psychologue. RPPS : 10009703470. SIRET : 984798694 (entreprise individuelle).',
+      },
+      { name: 'Céline FOURCADE', details: 'Psychologue. N° ADELI : 64 93 0707 1. SIRET : 809 960 933 00012.' },
+      { name: 'Marie Cicéro', details: 'Psychologue. RPPS : 10008708330. SIRET : XXXX (entreprise individuelle).' },
+      { name: 'Juliette LY', details: 'Psychologue. RPPS : 10112412431. SIRET : XXXX (entreprise individuelle).' },
+    ],
+  },
+  {
+    title: 'Autres thérapeutes (pratiques complémentaires)',
+    members: [
+      { name: 'Chantal GUILLENTEGUY', details: 'Thérapeute TCCE. SIRET : XXXX.' },
+      { name: 'Pierre-Yves MORI', details: 'Thérapeute TCCE. SIRET : 83533597700012.' },
+      { name: 'Tiphaine GRELIER', details: 'Thérapeute TCCE. SIRET : 93101803000029.' },
+      { name: 'Julia MORUZZI', details: 'Thérapeute TCCE. SIRET : 93186367400012. N° ADELI : 64 62 7189 0.' },
+    ],
+  },
 ];
+
+const LINK_CLASS = 'underline underline-offset-2';
 ---
 
 <Layout
@@ -22,17 +75,129 @@ const SECTIONS = [
     aria-labelledby="mentions-legales-titre"
     class="mx-auto flex max-w-200 flex-col gap-12.5 px-5 pt-32 pb-12.5 md:px-12.5 md:pt-44 md:pb-25"
   >
-    <h1 id="mentions-legales-titre" class="font-heading text-34 font-bold text-mandarine md:text-48">
-      Mentions légales
-    </h1>
+    <header class="flex flex-col gap-5">
+      <h1 id="mentions-legales-titre" class="font-heading text-34 font-bold text-mandarine md:text-48">
+        Mentions légales
+      </h1>
+      <p class="text-18 md:text-20">
+        Conformément aux dispositions de la loi n° 2004-575 du 21 juin 2004 pour la confiance en l’économie numérique
+        (LCEN), il est précisé aux utilisateurs du site internet www.epsycentre.fr l’identité des différents
+        intervenants dans le cadre de sa réalisation et de son suivi.
+      </p>
+    </header>
 
-    {SECTIONS.map(({ id, title }) => (
-      <section aria-labelledby={id} class="flex flex-col gap-3">
-        <h2 id={id} class="font-heading text-24 font-medium text-noir">
-          {title}
-        </h2>
-        <p class="text-18 md:text-20">À compléter.</p>
-      </section>
-    ))}
+    <section aria-labelledby="editeur" class="flex flex-col gap-3">
+      <h2 id="editeur" class="font-heading text-24 font-medium text-noir">
+        1. Éditeur du site
+      </h2>
+      <p class="text-18 md:text-20">
+        Le présent site est édité par la société SCM EPSYCENTRE, Société Civile de Moyens (SCM) au capital social de
+        1&nbsp;200,00&nbsp;euros, immatriculée au Registre du Commerce et des Sociétés (RCS) de Bayonne sous le numéro
+        132&nbsp;445&nbsp;438. EPSYCENTRE est un nom commercial : pour toute demande de contact, merci de vous adresser
+        aux directeurs de la publication.
+      </p>
+      <ul class="flex list-disc flex-col gap-1 pl-6 text-18 md:text-20">
+        <li>Siège social : 5 rue Guy Petit, 64200 Biarritz</li>
+        <li>Numéro SIRET : 132&nbsp;445&nbsp;438&nbsp;00014</li>
+        <li>
+          Directeurs de la publication : Bruno GONZALES, Andy PAUL, Amandine LE GAC et Delphine MORIZET / DCAM SELARL,
+          en qualité de gérants.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="praticiens" class="flex flex-col gap-5">
+      <h2 id="praticiens" class="font-heading text-24 font-medium text-noir">
+        2. Praticiens exerçant au sein du cabinet
+      </h2>
+      <p class="text-18 md:text-20">Chaque praticien exerce son activité à titre strictement libéral et indépendant.</p>
+      {PRACTITIONER_GROUPS.map(({ title, members }) => (
+        <div class="flex flex-col gap-3">
+          <h3 class="font-heading text-20 font-bold text-noir">{title}</h3>
+          <ul class="flex list-disc flex-col gap-2 pl-6 text-18 md:text-20">
+            {members.map(({ name, details }) => (
+              <li>
+                <strong class="font-semibold">{name}</strong> – {details}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="hebergement" class="flex flex-col gap-3">
+      <h2 id="hebergement" class="font-heading text-24 font-medium text-noir">
+        3. Hébergeur du site
+      </h2>
+      <p class="text-18 md:text-20">Le site est hébergé par la société Netlify.</p>
+      <ul class="flex list-disc flex-col gap-1 pl-6 text-18 md:text-20">
+        <li>Raison sociale : Netlify, Inc.</li>
+        <li>Siège social : 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis</li>
+        <li>
+          Contact :{' '}
+          <a href="mailto:privacy@netlify.com" class={LINK_CLASS}>
+            privacy@netlify.com
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sante-urgences" class="flex flex-col gap-3">
+      <h2 id="sante-urgences" class="font-heading text-24 font-medium text-noir">
+        4. Informations relatives à la santé et urgences
+      </h2>
+      <p class="text-18 md:text-20">
+        Les informations publiées sur ce site ont une vocation exclusivement informative, préventive et pédagogique.
+        Elles ne sauraient en aucun cas remplacer une consultation, un diagnostic ou un traitement médical ou
+        psychologique.
+      </p>
+      <p class="text-18 font-semibold md:text-20">En cas d’urgence médicale ou psychiatrique :</p>
+      <ul class="flex list-disc flex-col gap-1 pl-6 text-18 md:text-20">
+        <li>
+          contactez immédiatement le{' '}
+          <a href="tel:15" class={LINK_CLASS}>
+            15
+          </a>{' '}
+          (SAMU) ou le{' '}
+          <a href="tel:112" class={LINK_CLASS}>
+            112
+          </a>{' '}
+          (numéro d’urgence européen) ;
+        </li>
+        <li>
+          en cas de détresse psychologique ou d’idées suicidaires, appelez le{' '}
+          <a href="tel:3114" class={LINK_CLASS}>
+            3114
+          </a>{' '}
+          (numéro national de prévention du suicide, gratuit et disponible 24h/24 et 7j/7).
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="propriete-intellectuelle" class="flex flex-col gap-3">
+      <h2 id="propriete-intellectuelle" class="font-heading text-24 font-medium text-noir">
+        5. Propriété intellectuelle
+      </h2>
+      <p class="text-18 md:text-20">
+        L’ensemble des éléments figurant sur ce site (textes, photographies, illustrations, logos, charte graphique) est
+        protégé par les dispositions du Code de la propriété intellectuelle. Toute reproduction, représentation,
+        modification ou adaptation totale ou partielle de ces éléments, sans l’autorisation écrite préalable de la SCM
+        EPSYCENTRE ou des praticiens concernés, est strictement interdite.
+      </p>
+    </section>
+
+    <section aria-labelledby="donnees-personnelles" class="flex flex-col gap-3">
+      <h2 id="donnees-personnelles" class="font-heading text-24 font-medium text-noir">
+        6. Protection des données personnelles (RGPD)
+      </h2>
+      <p class="text-18 md:text-20">
+        Conformément au Règlement général sur la protection des données (RGPD – règlement UE 2016/679) et à la loi
+        Informatique et Libertés :
+      </p>
+      <p class="text-18 md:text-20">
+        Ce site ne collecte ni ne conserve aucune donnée personnelle. Chaque praticien reste responsable de sa propre
+        prise de rendez-vous.
+      </p>
+    </section>
   </article>
 </Layout>

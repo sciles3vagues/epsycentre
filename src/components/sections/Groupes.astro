@@ -12,7 +12,6 @@ const groupes = (await getCollection('groupes')).sort((a, b) => a.data.order - b
   title="Les groupes"
   description="Nous proposons également des thérapies dans un cadre collectif."
   tone="secondary"
-  ctaVariant="solid"
 >
   {groupes.length === 0 ? (
     <p class="text-center text-18 md:text-20">La liste des groupes n’est pas disponible pour le moment.</p>
