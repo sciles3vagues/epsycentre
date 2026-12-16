@@ -15,7 +15,7 @@ jobs:
     name: Lint, typecheck, build & a11y
     runs-on: ubuntu-latest
     env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://epsycentre.fr' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://www.epsycentre.fr' }}
     steps:
       - uses: actions/checkout@v7
 
