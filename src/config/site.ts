@@ -2,8 +2,7 @@ export const SITE = {
   name: 'Epsycentre',
   locale: 'fr_FR',
   lang: 'fr',
-  homeTitle:
-    'Centre de thérapie cognitive, comportementale et émotionnelle à Biarritz. Psychiatres, psychologues et Thérapeutes TCCE.',
+  homeTitle: 'Thérapies TCCE à Biarritz : psychiatres, psychologues',
   description:
     'Centre de thérapies cognitives, comportementales et émotionnelles (TCCE) à Biarritz : psychiatres, psychologues et thérapeutes, en individuel ou en groupe.',
   defaultOgImage: {
