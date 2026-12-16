@@ -64,6 +64,21 @@ export default defineConfig({
     cookie: { name: 'epsy_admin', sameSite: 'strict' },
     ttl: 8 * 60 * 60,
   },
+  // Hashes every inline script and style Astro emits. `frame-ancestors` can't go in a <meta> CSP: see netlify.toml.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        'upgrade-insecure-requests',
+      ],
+      // `--reveal-delay` and similar custom properties are set with `style` attributes.
+      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
+    },
+  },
   fonts: [
     {
       provider: fontProviders.fontsource(),
