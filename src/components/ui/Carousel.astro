@@ -44,7 +44,10 @@ const LABEL_PLAY = 'Reprendre le défilement des photos';
               <Image
                 src={src}
                 alt={isCopy ? '' : alt}
-                widths={[225, 450, 438, 876]}
+                width={876}
+                height={584}
+                fit="cover"
+                widths={[225, 438, 450, 876]}
                 sizes="(min-width: 48rem) 438px, 225px"
                 class="h-37.5 w-56.25 rounded-card object-cover md:h-73 md:w-109.5"
               />
