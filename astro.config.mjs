@@ -6,7 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, envField, fontProviders } from 'astro/config';
 
 // Required for sitemap, canonical and Open Graph URLs (see .env.example).
-const SITE_URL = process.env.SITE_URL ?? 'http://localhost:4321';
+// On Netlify, `URL` (the site's main address) is the fallback so a missing SITE_URL never ships localhost URLs.
+const SITE_URL = process.env.SITE_URL ?? process.env.URL ?? 'http://localhost:4321';
 
 export default defineConfig({
   site: SITE_URL,
@@ -30,6 +31,8 @@ export default defineConfig({
       ADMIN_PASSWORD: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Netlify build hook URL, called by « Publier ». Unset locally: publishing then skips the rebuild.
       NETLIFY_BUILD_HOOK_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Netlify deploy context (production, deploy-preview, branch-deploy…). Anything but production is noindex.
+      CONTEXT: envField.string({ context: 'server', access: 'public', optional: true }),
     },
   },
   // Back-office session (Netlify Blobs driver, set by the adapter).

@@ -1,0 +1,34 @@
+---
+import LogoSymbole from '@/assets/logo/logo-symbole.svg';
+import Cta from '@/components/ui/Cta.astro';
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout
+  title="Page introuvable"
+  description="La page demandée n’existe pas ou a été déplacée. Retrouvez le centre Epsycentre, ses thérapeutes et ses groupes depuis la page d’accueil."
+  noindex
+>
+  <section
+    aria-labelledby="introuvable-titre"
+    data-section-bg="gradient"
+    class="relative isolate flex min-h-dvh flex-col items-start justify-center gap-8 overflow-hidden bg-gradient-tcce px-5 py-32 md:gap-11.25 md:p-12.5"
+  >
+    <LogoSymbole
+      aria-hidden="true"
+      focusable="false"
+      class="pointer-events-none absolute -right-7.75 bottom-14.5 -z-10 h-auto w-64.5 text-white/30 md:top-[29%] md:right-0 md:bottom-auto md:w-[clamp(16rem,37.3vw,33.5rem)] md:translate-x-1/2 md:text-white/50"
+    />
+
+    <p class="font-heading text-34 font-bold text-texte-clair md:text-48">Erreur 404</p>
+    <h1 id="introuvable-titre" class="max-w-165.5 font-heading text-24 font-bold text-texte-clair md:text-48">
+      Cette page est introuvable
+    </h1>
+    <p class="max-w-165.5 text-18 text-texte-clair md:text-20">
+      Le lien est peut-être erroné ou la page a été déplacée.
+    </p>
+    <Cta href="/" variant="solid">
+      Retour à l’accueil
+    </Cta>
+  </section>
+</Layout>
