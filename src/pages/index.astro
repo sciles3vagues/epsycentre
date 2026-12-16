@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+
 import Acces from '@/components/sections/Acces.astro';
 import Equipe from '@/components/sections/Equipe.astro';
 import Faq from '@/components/sections/Faq.astro';
@@ -6,10 +8,52 @@ import Groupes from '@/components/sections/Groupes.astro';
 import Hero from '@/components/sections/Hero.astro';
 import NotreCentre from '@/components/sections/NotreCentre.astro';
 import Tcce from '@/components/sections/Tcce.astro';
+import { SITE } from '@/config/site';
 import Layout from '@/layouts/Layout.astro';
+import { toJsonLd } from '@/lib/json-ld';
+
+const members = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const url = (path: string): string => new URL(path, Astro.site).href;
+const centreId = url('/#centre');
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'MedicalClinic',
+      '@id': centreId,
+      name: SITE.name,
+      description: SITE.description,
+      url: url('/'),
+      logo: url('/icon-512.png'),
+      image: url(SITE.defaultOgImage.src),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: SITE.address.street,
+        postalCode: SITE.address.postalCode,
+        addressLocality: SITE.address.city,
+        addressRegion: SITE.address.region,
+        addressCountry: SITE.address.country,
+      },
+      geo: { '@type': 'GeoCoordinates', ...SITE.geo },
+      hasMap: SITE.mapsUrl,
+      medicalSpecialty: 'https://schema.org/Psychiatric',
+      employee: members.map(({ data }) => ({ '@type': 'Person', name: data.name, jobTitle: data.jobTitle })),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': url('/#site'),
+      url: url('/'),
+      name: SITE.name,
+      inLanguage: 'fr-FR',
+      publisher: { '@id': centreId },
+    },
+  ],
+};
 ---
 
-<Layout title="Epsycentre">
+<Layout title={SITE.homeTitle}>
+  <script type="application/ld+json" slot="head" is:inline set:html={toJsonLd(structuredData)} />
   <Hero />
   <NotreCentre />
   <Equipe />

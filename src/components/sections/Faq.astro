@@ -2,6 +2,7 @@
 import AccordionItem from '@/components/ui/AccordionItem.astro';
 import Section from '@/components/ui/Section.astro';
 import { FAQ, paragraphText } from '@/config/faq';
+import { toJsonLd } from '@/lib/json-ld';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -38,5 +39,5 @@ const faqSchema = {
       </li>
     ))}
   </ul>
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" is:inline set:html={toJsonLd(faqSchema)} />
 </Section>
