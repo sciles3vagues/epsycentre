@@ -1,5 +1,7 @@
 import { z } from 'astro/zod';
 
+import { normalizeCapitals } from '@/lib/format-text';
+
 const text = (max: number) => z.string().trim().min(1).max(max);
 
 /** Key of a photo stored in Blobs (random UUID), served by `/media/<key>`. */
@@ -20,7 +22,8 @@ const rdvSchema = z.discriminatedUnion('type', [
 export const teamMemberSchema = z.object({
   order: z.number().int(),
   name: text(100),
-  jobTitle: text(100),
+  // Displayed in capitals with CSS; stored in normal case so schema.org, llms.txt and the booking list read well.
+  jobTitle: text(100).transform(normalizeCapitals),
   description: z.string().trim().max(1000).optional(),
   publics: text(2000),
   problematiques: text(2000),

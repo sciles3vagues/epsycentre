@@ -38,7 +38,21 @@ const structuredData = {
       geo: { '@type': 'GeoCoordinates', ...SITE.geo },
       hasMap: SITE.mapsUrl,
       medicalSpecialty: 'https://schema.org/Psychiatric',
-      employee: members.map(({ data }) => ({ '@type': 'Person', name: data.name, jobTitle: data.jobTitle })),
+      openingHoursSpecification: SITE.openingHours.map(({ days, opens, closes }) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: days.map(day => `https://schema.org/${day}`),
+        opens,
+        closes,
+      })),
+      employee: members.map(({ data }) => {
+        const profiles = data.rdv.flatMap(({ type, value }) => (type === 'url' ? [value] : []));
+        return {
+          '@type': 'Person',
+          name: data.name,
+          jobTitle: data.jobTitle,
+          ...(profiles.length > 0 && { sameAs: profiles }),
+        };
+      }),
     },
     {
       '@type': 'WebSite',

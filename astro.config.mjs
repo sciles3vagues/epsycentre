@@ -1,4 +1,5 @@
 // @ts-check
+import { execFileSync } from 'node:child_process';
 import netlify from '@astrojs/netlify';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
@@ -8,6 +9,25 @@ import { defineConfig, envField, fontProviders } from 'astro/config';
 // Required for sitemap, canonical and Open Graph URLs (see .env.example).
 // On Netlify, `URL` (the site's main address) is the fallback so a missing SITE_URL never ships localhost URLs.
 const SITE_URL = process.env.SITE_URL ?? process.env.URL ?? 'http://localhost:4321';
+
+const BUILD_DATE = new Date().toISOString();
+
+/**
+ * Sitemap `lastmod`. The home page is rebuilt on each back-office publish, so the build date is its real change date.
+ * Static pages use their source file's last commit, falling back to the build date without git history.
+ * @param {string} pathname
+ */
+function lastModified(pathname) {
+  if (pathname === '/') return BUILD_DATE;
+  try {
+    const date = execFileSync('git', ['log', '-1', '--format=%cI', '--', `src/pages${pathname}.astro`], {
+      encoding: 'utf8',
+    }).trim();
+    return date === '' ? BUILD_DATE : new Date(date).toISOString();
+  } catch {
+    return BUILD_DATE;
+  }
+}
 
 export default defineConfig({
   site: SITE_URL,
@@ -22,7 +42,10 @@ export default defineConfig({
   integrations: [
     react(),
     // The back office must never be advertised.
-    sitemap({ filter: page => !new URL(page).pathname.startsWith('/backoffice') }),
+    sitemap({
+      filter: page => !new URL(page).pathname.startsWith('/backoffice'),
+      serialize: item => ({ ...item, lastmod: lastModified(new URL(item.url).pathname) }),
+    }),
   ],
   env: {
     schema: {
@@ -65,6 +88,8 @@ export default defineConfig({
     },
   ],
   build: {
+    // `page.html`, not `page/index.html`: Netlify then serves `/page` and 301s `/page/` to it, matching `trailingSlash`.
+    format: 'file',
     inlineStylesheets: 'auto',
   },
   vite: {
