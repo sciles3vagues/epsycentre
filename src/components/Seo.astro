@@ -19,7 +19,9 @@ export interface Props {
 const { title, description = SITE.description, image = SITE.defaultOgImage, noindex = false } = Astro.props;
 
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// `build.format: 'file'` makes the pathname `/index.html` or `/page.html` at build time; the public URL has no extension.
+const canonicalPath = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '') || '/';
+const canonical = new URL(canonicalPath, Astro.site);
 const imageUrl = new URL(image.src, Astro.site);
 const isIndexable = IS_INDEXABLE_DEPLOY && !noindex;
 ---
