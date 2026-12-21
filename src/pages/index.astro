@@ -37,6 +37,10 @@ const structuredData = {
       },
       geo: { '@type': 'GeoCoordinates', ...SITE.geo },
       hasMap: SITE.mapsUrl,
+      areaServed: [
+        ...SITE.serviceArea.cities.map(name => ({ '@type': 'City', name })),
+        { '@type': 'Place', name: SITE.serviceArea.region },
+      ],
       medicalSpecialty: 'https://schema.org/Psychiatric',
       openingHoursSpecification: SITE.openingHours.map(({ days, opens, closes }) => ({
         '@type': 'OpeningHoursSpecification',
