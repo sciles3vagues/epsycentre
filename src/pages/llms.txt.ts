@@ -13,13 +13,14 @@ export const GET: APIRoute = async ({ site }) => {
   const members = (await getCollection('team')).sort(byOrder);
   const groupes = (await getCollection('groupes')).sort(byOrder);
   const { street, postalCode, city } = SITE.address;
+  const { cities, region } = SITE.serviceArea;
 
   const body = [
     `# ${SITE.name}`,
     '',
     `> ${SITE.description}`,
     '',
-    `Adresse : ${street}, ${postalCode} ${city}, France. Prise de rendez-vous directement auprès de chaque thérapeute (coordonnées sur le site).`,
+    `Adresse : ${street}, ${postalCode} ${city}, France. Patients de ${cities.join(', ')} et de toute la ${region}. Prise de rendez-vous directement auprès de chaque thérapeute (coordonnées sur le site).`,
     '',
     '## Pages',
     '',

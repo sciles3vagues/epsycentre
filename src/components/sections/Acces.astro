@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import devanture from '@/assets/images/notre-centre/devanture.jpg';
 import AddressLink from '@/components/ui/AddressLink.astro';
 import Section from '@/components/ui/Section.astro';
+import { SITE } from '@/config/site';
 
 type AccessInfo = { title: string; isAddress: true } | { title: string; items: string[] };
 
@@ -20,6 +21,10 @@ const ACCESS_INFO: AccessInfo[] = [
   {
     title: 'Parking à proximité',
     items: ['Gare du Midi (payant)', 'Floquet / Centre des finances publiques (gratuit)'],
+  },
+  {
+    title: 'Patients accueillis',
+    items: [`${SITE.serviceArea.cities.join(', ')} et toute la ${SITE.serviceArea.region}`],
   },
 ];
 ---

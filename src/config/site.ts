@@ -2,9 +2,9 @@ export const SITE = {
   name: 'Epsycentre',
   locale: 'fr_FR',
   lang: 'fr',
-  homeTitle: 'Thérapies TCCE à Biarritz : psychiatres, psychologues',
+  homeTitle: 'Centre TCC à Biarritz : psychiatres, psychologues',
   description:
-    'Centre de thérapies cognitives, comportementales et émotionnelles (TCCE) à Biarritz : psychiatres, psychologues et thérapeutes, en individuel ou en groupe.',
+    'Centre de thérapies cognitives et comportementales (TCC, TCCE) à Biarritz, sur la Côte basque : psychiatres, psychologues et thérapeutes, en individuel ou en groupe.',
   defaultOgImage: {
     src: '/og-default.png',
     width: 1200,
@@ -19,6 +19,7 @@ export const SITE = {
     region: 'Nouvelle-Aquitaine',
     country: 'FR',
   },
+  serviceArea: { region: 'Côte basque', cities: ['Biarritz', 'Bayonne', 'Anglet'] },
   geo: { latitude: 43.4783333, longitude: -1.5559868 },
   // Keep in sync with the Google Business Profile.
   openingHours: [
