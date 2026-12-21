@@ -11,6 +11,8 @@ import type { ImageMetadata } from 'astro';
 interface CarouselImage {
   src: ImageMetadata;
   alt: string;
+  /** Vertical framing, 0 (top) to 100 (bottom). Defaults to centred; raise it to show more floor and less ceiling. */
+  focusY?: number;
 }
 
 interface Props {
@@ -39,16 +41,17 @@ const LABEL_PLAY = 'Reprendre le défilement des photos';
           class={cn('flex gap-3 pr-3', isCopy && 'hidden md:motion-safe:flex')}
           aria-hidden={isCopy ? 'true' : undefined}
         >
-          {images.map(({ src, alt }) => (
+          {images.map(({ src, alt, focusY }) => (
             <li class="shrink-0 snap-start">
               <Image
                 src={src}
                 alt={isCopy ? '' : alt}
                 width={876}
-                height={584}
+                height={focusY === undefined ? 584 : 1168}
                 fit="cover"
                 widths={[225, 438, 450, 876]}
                 sizes="(min-width: 48rem) 438px, 225px"
+                style={focusY === undefined ? undefined : `object-position: 50% ${focusY}%`}
                 class="h-37.5 w-56.25 rounded-card object-cover md:h-73 md:w-109.5"
               />
             </li>
